@@ -1,0 +1,20 @@
+$ /opt/heteroserve/llama.cpp/build/bin/llama-server -m /data/models/qwen3_30b_q6k.gguf -t 4 -c 4096 -np 8 --port 18080 --host 127.0.0.1 -cb --no-warmup -ngl 99 --n-cpu-moe 4
+0.00.133.415 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.133.678 W srv  llama_server: -----------------
+0.00.133.686 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.133.686 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.133.687 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.133.688 W srv  llama_server: -----------------
+0.00.135.555 I srv    load_model: loading model '/data/models/qwen3_30b_q6k.gguf'
+0.00.759.620 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.988.750 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.113.575 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+3.05.574.208 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 218.01 MiB on device 0: cudaMalloc failed: out of memory
+3.05.574.223 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 228600064
+3.05.574.225 E graph_reserve: failed to allocate compute buffers
+3.05.582.498 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+3.05.582.510 E cmn  common_init_: failed to create context with model '/data/models/qwen3_30b_q6k.gguf'
+3.05.582.523 E cmn  common_init_: failed to create context with model '/data/models/qwen3_30b_q6k.gguf'
+3.05.584.373 E srv    load_model: failed to create_context with model '/data/models/qwen3_30b_q6k.gguf'
+3.05.584.401 I srv    operator(): operator(): cleaning up before exit...
+3.05.587.835 E srv  llama_server: exiting due to model loading error

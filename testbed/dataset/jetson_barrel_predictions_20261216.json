@@ -1,0 +1,756 @@
+{
+ "registered_at": "2026-12-16T12:53:04+07:00",
+ "script": "testbed/scripts/register_jetson_barrel_20261216.py",
+ "dry_run": false,
+ "question": "every Jetson figure so far was taken on micro-USB under the power guard. On the 5 V / 4 A barrel supply (J25 + J48): do the throughput rows and the 10-05 wall energy still describe the board, and what does the supply change at the wall?",
+ "supply": {
+  "psu": "5V 4A DC barrel PSU on J25 (user-stated 2026-12-16; maker/model unverified)",
+  "j48_fitted": "user-confirmed at registration",
+  "outlet": 1,
+  "outlet_name": "jetson",
+  "before": "micro-USB, outlet 2 (2026-09-25 .. the swap); guard minimum 4,750 mV, worst seen ~4.84 V"
+ },
+ "pin": {
+  "llama_cpp": "b23701f77d47dad9de834d59ebfcbe25c9e8b46f",
+  "vulkan_tree": "~/llama.cpp, clean; ~/heteroserve/build_info.json backend vulkan",
+  "cuda_tree": "~/llama.cpp-cuda + testbed/patches/jetpack46-cuda102-b23701f.patch; ~/heteroserve/build_info_cuda.json backend cuda. Missing -> the CUDA case is SKIPPED and JB-TPUT is INCOMPLETE for its rows (never run from the Vulkan BIN)"
+ },
+ "models": {
+  "q4km": {
+   "file": "tinyllama-1.1b-q4km.gguf",
+   "quant": "Q4_K_M",
+   "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0"
+  },
+  "q4_0": {
+   "file": "tinyllama-1.1b-q4_0.gguf",
+   "quant": "Q4_0",
+   "sha256": "da3087fb14aede55fde6eb81a0e55e886810e43509ec82ecdc7aa5d62a03b556"
+  },
+  "q8_0": {
+   "file": "tinyllama-1.1b-q8_0.gguf",
+   "quant": "Q8_0",
+   "sha256": "a4c9bb1dbaa372f6381a035fa5c02ef087aaa1ff1f843a56a22328114f03fc59"
+  },
+  "q3km": {
+   "file": "tinyllama-1.1b-q3km.gguf",
+   "quant": "Q3_K_M",
+   "sha256": "ec461c4d2b60896152bca3978aa49cd70edad7298715e4222e12af1eefea2125"
+  },
+  "q6k": {
+   "file": "tinyllama-1.1b-q6_k.gguf",
+   "quant": "Q6_K",
+   "sha256": "9fb2be7c8bbc0ca358ae88cef6d9e6844b81929eaffa5016a543e6f56b22cb6d"
+  }
+ },
+ "timing": {
+  "script": "testbed/scripts/jetson_bench_tinyllama.sh",
+  "reps": 5,
+  "pp": 512,
+  "tg": 128,
+  "threads": 4,
+  "steps": [
+   {
+    "quant": "q4km",
+    "MODE": "vulkan",
+    "CASES": "vulkan cpu"
+   },
+   {
+    "quant": "q4km",
+    "MODE": "cuda",
+    "CASES": "cuda"
+   },
+   {
+    "quant": "q4_0",
+    "MODE": "vulkan",
+    "CASES": "vulkan"
+   },
+   {
+    "quant": "q8_0",
+    "MODE": "vulkan",
+    "CASES": "vulkan"
+   },
+   {
+    "quant": "q3km",
+    "MODE": "vulkan",
+    "CASES": "vulkan"
+   },
+   {
+    "quant": "q6k",
+    "MODE": "vulkan",
+    "CASES": "vulkan"
+   }
+  ],
+  "rows": [
+   {
+    "key": "vulkan|tinyllama-1.1b-q4km.gguf|pp512",
+    "quant": "q4km",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "pp512",
+    "baseline": 73.1084,
+    "baseline_rows": 2
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q4km.gguf|tg128",
+    "quant": "q4km",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "tg128",
+    "baseline": 11.477,
+    "baseline_rows": 2
+   },
+   {
+    "key": "cpu|tinyllama-1.1b-q4km.gguf|pp512",
+    "quant": "q4km",
+    "mode": "vulkan",
+    "case": "cpu",
+    "test": "pp512",
+    "baseline": 8.7385,
+    "baseline_rows": 1
+   },
+   {
+    "key": "cpu|tinyllama-1.1b-q4km.gguf|tg128",
+    "quant": "q4km",
+    "mode": "vulkan",
+    "case": "cpu",
+    "test": "tg128",
+    "baseline": 6.4646,
+    "baseline_rows": 1
+   },
+   {
+    "key": "cuda|tinyllama-1.1b-q4km.gguf|pp512",
+    "quant": "q4km",
+    "mode": "cuda",
+    "case": "cuda",
+    "test": "pp512",
+    "baseline": 115.3649,
+    "baseline_rows": 3
+   },
+   {
+    "key": "cuda|tinyllama-1.1b-q4km.gguf|tg128",
+    "quant": "q4km",
+    "mode": "cuda",
+    "case": "cuda",
+    "test": "tg128",
+    "baseline": 6.1486,
+    "baseline_rows": 3
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q4_0.gguf|pp512",
+    "quant": "q4_0",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "pp512",
+    "baseline": 79.8663,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q4_0.gguf|tg128",
+    "quant": "q4_0",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "tg128",
+    "baseline": 8.2576,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q8_0.gguf|pp512",
+    "quant": "q8_0",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "pp512",
+    "baseline": 79.1796,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q8_0.gguf|tg128",
+    "quant": "q8_0",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "tg128",
+    "baseline": 6.791,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q3km.gguf|pp512",
+    "quant": "q3km",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "pp512",
+    "baseline": 68.6836,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q3km.gguf|tg128",
+    "quant": "q3km",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "tg128",
+    "baseline": 7.9485,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q6_k.gguf|pp512",
+    "quant": "q6k",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "pp512",
+    "baseline": 68.7981,
+    "baseline_rows": 1
+   },
+   {
+    "key": "vulkan|tinyllama-1.1b-q6_k.gguf|tg128",
+    "quant": "q6k",
+    "mode": "vulkan",
+    "case": "vulkan",
+    "test": "tg128",
+    "baseline": 9.621,
+    "baseline_rows": 1
+   }
+  ]
+ },
+ "characterisation_baseline": {
+  "cpu|tinyllama-1.1b-q3km.gguf|pp512": {
+   "baseline_ts": 7.1363,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 7.1363,
+     "reps": 5,
+     "rep_range_pct": 0.07,
+     "start_temp_c": "34",
+     "flags": "",
+     "date": "2026-09-28T15:45:11+07:00",
+     "source": "testbed/results/quant_campaign_20260928_154113/jetson/jetson_tinyllama-q3km_vulkan_20260928_154134/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q3km.gguf|tg128": {
+   "baseline_ts": 5.2185,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 5.2185,
+     "reps": 5,
+     "rep_range_pct": 0.93,
+     "start_temp_c": "34",
+     "flags": "",
+     "date": "2026-09-28T15:45:11+07:00",
+     "source": "testbed/results/quant_campaign_20260928_154113/jetson/jetson_tinyllama-q3km_vulkan_20260928_154134/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q4_0.gguf|pp512": {
+   "baseline_ts": 7.8827,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 7.8827,
+     "reps": 5,
+     "rep_range_pct": 0.07,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:48:23+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q4_0_vulkan_20260927_194337/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q4_0.gguf|tg128": {
+   "baseline_ts": 6.2872,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 6.2872,
+     "reps": 5,
+     "rep_range_pct": 1.19,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:48:23+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q4_0_vulkan_20260927_194337/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q4km.gguf|pp512": {
+   "baseline_ts": 8.7385,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 8.4321,
+     "reps": 5,
+     "rep_range_pct": 3.95,
+     "start_temp_c": "46",
+     "flags": "warm-start",
+     "date": "2026-09-25T12:02:12+07:00",
+     "source": "testbed/results/jetson_tinyllama_vulkan_20260925_115834/run.log"
+    },
+    {
+     "mean_ts": 8.7385,
+     "reps": 5,
+     "rep_range_pct": 0.27,
+     "start_temp_c": "29",
+     "flags": "",
+     "date": "2026-09-27T19:19:23+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q4km-cold_vulkan_20260927_191842/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q4km.gguf|tg128": {
+   "baseline_ts": 6.4646,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 6.3266,
+     "reps": 5,
+     "rep_range_pct": 2.26,
+     "start_temp_c": "46",
+     "flags": "warm-start",
+     "date": "2026-09-25T12:02:12+07:00",
+     "source": "testbed/results/jetson_tinyllama_vulkan_20260925_115834/run.log"
+    },
+    {
+     "mean_ts": 6.4646,
+     "reps": 5,
+     "rep_range_pct": 0.17,
+     "start_temp_c": "29",
+     "flags": "",
+     "date": "2026-09-27T19:19:23+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q4km-cold_vulkan_20260927_191842/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q8_0.gguf|pp512": {
+   "baseline_ts": 8.4837,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 8.4837,
+     "reps": 5,
+     "rep_range_pct": 0.09,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:35:05+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q8_0_vulkan_20260927_192713/run.log"
+    }
+   ]
+  },
+  "cpu|tinyllama-1.1b-q8_0.gguf|tg128": {
+   "baseline_ts": 4.9101,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 4.9101,
+     "reps": 5,
+     "rep_range_pct": 0.84,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:35:05+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q8_0_vulkan_20260927_192713/run.log"
+    }
+   ]
+  },
+  "cuda|tinyllama-1.1b-q4km.gguf|pp512": {
+   "baseline_ts": 115.3649,
+   "n_rows_used": 3,
+   "across_run_spread_pct": 0.4,
+   "rows": [
+    {
+     "mean_ts": 115.339,
+     "reps": 5,
+     "rep_range_pct": 0.18,
+     "start_temp_c": "29",
+     "flags": "",
+     "date": "2026-09-29T13:57:25+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-aba1_cuda_20260929_135640/run.log"
+    },
+    {
+     "mean_ts": 115.6086,
+     "reps": 5,
+     "rep_range_pct": 0.12,
+     "start_temp_c": "33",
+     "flags": "",
+     "date": "2026-09-29T14:03:49+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-aba3_cuda_20260929_140305/run.log"
+    },
+    {
+     "mean_ts": 115.1472,
+     "reps": 5,
+     "rep_range_pct": 0.18,
+     "start_temp_c": "32",
+     "flags": "",
+     "date": "2026-09-29T15:07:04+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-clean_cuda_20260929_150619/run.log"
+    }
+   ]
+  },
+  "cuda|tinyllama-1.1b-q4km.gguf|tg128": {
+   "baseline_ts": 6.1486,
+   "n_rows_used": 3,
+   "across_run_spread_pct": 0.099,
+   "rows": [
+    {
+     "mean_ts": 6.1478,
+     "reps": 5,
+     "rep_range_pct": 0.05,
+     "start_temp_c": "29",
+     "flags": "",
+     "date": "2026-09-29T13:57:25+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-aba1_cuda_20260929_135640/run.log"
+    },
+    {
+     "mean_ts": 6.152,
+     "reps": 5,
+     "rep_range_pct": 0.03,
+     "start_temp_c": "33",
+     "flags": "",
+     "date": "2026-09-29T14:03:49+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-aba3_cuda_20260929_140305/run.log"
+    },
+    {
+     "mean_ts": 6.1459,
+     "reps": 5,
+     "rep_range_pct": 0.76,
+     "start_temp_c": "32",
+     "flags": "",
+     "date": "2026-09-29T15:07:04+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-clean_cuda_20260929_150619/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q3km.gguf|pp512": {
+   "baseline_ts": 68.6836,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 68.6836,
+     "reps": 5,
+     "rep_range_pct": 0.43,
+     "start_temp_c": "29",
+     "flags": "",
+     "date": "2026-09-28T15:42:16+07:00",
+     "source": "testbed/results/quant_campaign_20260928_154113/jetson/jetson_tinyllama-q3km_vulkan_20260928_154134/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q3km.gguf|tg128": {
+   "baseline_ts": 7.9485,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 7.9485,
+     "reps": 5,
+     "rep_range_pct": 0.03,
+     "start_temp_c": "29",
+     "flags": "",
+     "date": "2026-09-28T15:42:16+07:00",
+     "source": "testbed/results/quant_campaign_20260928_154113/jetson/jetson_tinyllama-q3km_vulkan_20260928_154134/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q4_0.gguf|pp512": {
+   "baseline_ts": 79.8663,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 79.8663,
+     "reps": 5,
+     "rep_range_pct": 0.35,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:44:40+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q4_0_vulkan_20260927_194337/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q4_0.gguf|tg128": {
+   "baseline_ts": 8.2576,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 8.2576,
+     "reps": 5,
+     "rep_range_pct": 0.03,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:44:40+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q4_0_vulkan_20260927_194337/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q4km.gguf|pp512": {
+   "baseline_ts": 73.1084,
+   "n_rows_used": 2,
+   "across_run_spread_pct": 0.252,
+   "rows": [
+    {
+     "mean_ts": 73.0162,
+     "reps": 5,
+     "rep_range_pct": 0.33,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-25T11:59:40+07:00",
+     "source": "testbed/results/jetson_tinyllama_vulkan_20260925_115834/run.log"
+    },
+    {
+     "mean_ts": 73.2005,
+     "reps": 5,
+     "rep_range_pct": 0.16,
+     "start_temp_c": "31",
+     "flags": "",
+     "date": "2026-09-29T14:01:05+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-aba2_vulkan_20260929_140023/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q4km.gguf|tg128": {
+   "baseline_ts": 11.477,
+   "n_rows_used": 2,
+   "across_run_spread_pct": 0.301,
+   "rows": [
+    {
+     "mean_ts": 11.4597,
+     "reps": 5,
+     "rep_range_pct": 0.12,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-25T11:59:40+07:00",
+     "source": "testbed/results/jetson_tinyllama_vulkan_20260925_115834/run.log"
+    },
+    {
+     "mean_ts": 11.4943,
+     "reps": 5,
+     "rep_range_pct": 0.05,
+     "start_temp_c": "31",
+     "flags": "",
+     "date": "2026-09-29T14:01:05+07:00",
+     "source": "testbed/results/jetson_tinyllama-q4km-aba2_vulkan_20260929_140023/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q6_k.gguf|pp512": {
+   "baseline_ts": 68.7981,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 68.7981,
+     "reps": 5,
+     "rep_range_pct": 0.25,
+     "start_temp_c": "35",
+     "flags": "",
+     "date": "2026-10-11T03:54:55+07:00",
+     "source": "testbed/results/quant_campaign_20261011_035324/jetson/jetson_tinyllama-q6_k_vulkan_20261011_035410/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q6_k.gguf|tg128": {
+   "baseline_ts": 9.621,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 9.621,
+     "reps": 5,
+     "rep_range_pct": 0.93,
+     "start_temp_c": "35",
+     "flags": "",
+     "date": "2026-10-11T03:54:55+07:00",
+     "source": "testbed/results/quant_campaign_20261011_035324/jetson/jetson_tinyllama-q6_k_vulkan_20261011_035410/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q8_0.gguf|pp512": {
+   "baseline_ts": 79.1796,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 79.1796,
+     "reps": 5,
+     "rep_range_pct": 0.15,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:29:32+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q8_0_vulkan_20260927_192713/run.log"
+    }
+   ]
+  },
+  "vulkan|tinyllama-1.1b-q8_0.gguf|tg128": {
+   "baseline_ts": 6.791,
+   "n_rows_used": 1,
+   "across_run_spread_pct": null,
+   "rows": [
+    {
+     "mean_ts": 6.791,
+     "reps": 5,
+     "rep_range_pct": 0.02,
+     "start_temp_c": "39",
+     "flags": "",
+     "date": "2026-09-27T19:29:32+07:00",
+     "source": "testbed/results/quant_campaign_20260927_191550/jetson/jetson_tinyllama-q8_0_vulkan_20260927_192713/run.log"
+    }
+   ]
+  }
+ },
+ "energy": {
+  "outlet": 1,
+  "outlet_name": "jetson",
+  "common_args": "--cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks",
+  "runs": {
+   "vk_q4km": {
+    "quant": "q4km",
+    "file": "tinyllama-1.1b-q4km.gguf",
+    "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+    "bench_args": "-ngl 99",
+    "reps_pp": 18,
+    "reps_tg": 11,
+    "priority": 1,
+    "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q4km.gguf' --sha256 9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0 --pp 512:18 --tg 128:11 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+    "baseline": "testbed/dataset/energy_results_20261005_jetson_vk_q4km.json",
+    "registration": "testbed/dataset/energy_predictions_20261216_jetson_barrel_vk_q4km.json",
+    "registration_sha256": "cbc75a4f4891283c888ade137061fe8eabdac83f98e71254d1a2997598ebf5f1"
+   },
+   "vk_q4_0": {
+    "quant": "q4_0",
+    "file": "tinyllama-1.1b-q4_0.gguf",
+    "sha256": "da3087fb14aede55fde6eb81a0e55e886810e43509ec82ecdc7aa5d62a03b556",
+    "bench_args": "-ngl 99",
+    "reps_pp": 19,
+    "reps_tg": 8,
+    "priority": 2,
+    "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q4_0.gguf' --sha256 da3087fb14aede55fde6eb81a0e55e886810e43509ec82ecdc7aa5d62a03b556 --pp 512:19 --tg 128:8 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+    "baseline": "testbed/dataset/energy_results_20261005_jetson_vk_q4_0.json",
+    "registration": "testbed/dataset/energy_predictions_20261216_jetson_barrel_vk_q4_0.json",
+    "registration_sha256": "aa91db4665a3b4de9cb28e204f3b96a8f247e5dbbc91ab4e5b25d238a20530e6"
+   },
+   "vk_q8_0": {
+    "quant": "q8_0",
+    "file": "tinyllama-1.1b-q8_0.gguf",
+    "sha256": "a4c9bb1dbaa372f6381a035fa5c02ef087aaa1ff1f843a56a22328114f03fc59",
+    "bench_args": "-ngl 99",
+    "reps_pp": 19,
+    "reps_tg": 7,
+    "priority": 2,
+    "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q8_0.gguf' --sha256 a4c9bb1dbaa372f6381a035fa5c02ef087aaa1ff1f843a56a22328114f03fc59 --pp 512:19 --tg 128:7 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+    "baseline": "testbed/dataset/energy_results_20261005_jetson_vk_q8_0.json",
+    "registration": "testbed/dataset/energy_predictions_20261216_jetson_barrel_vk_q8_0.json",
+    "registration_sha256": "d35fff3c3ca63b4bb2e3b0daf79071bb9806a1a3be065249c8a5d8c683a0d512"
+   },
+   "vk_q3km": {
+    "quant": "q3km",
+    "file": "tinyllama-1.1b-q3km.gguf",
+    "sha256": "ec461c4d2b60896152bca3978aa49cd70edad7298715e4222e12af1eefea2125",
+    "bench_args": "-ngl 99",
+    "reps_pp": 17,
+    "reps_tg": 8,
+    "priority": 2,
+    "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q3km.gguf' --sha256 ec461c4d2b60896152bca3978aa49cd70edad7298715e4222e12af1eefea2125 --pp 512:17 --tg 128:8 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+    "baseline": "testbed/dataset/energy_results_20261005_jetson_vk_q3km.json",
+    "registration": "testbed/dataset/energy_predictions_20261216_jetson_barrel_vk_q3km.json",
+    "registration_sha256": "e58c872b6fc7734848b5f06cf1bd011531c273a969787055ac0081cbb67640fa"
+   },
+   "vk_q6k": {
+    "quant": "q6k",
+    "file": "tinyllama-1.1b-q6_k.gguf",
+    "sha256": "9fb2be7c8bbc0ca358ae88cef6d9e6844b81929eaffa5016a543e6f56b22cb6d",
+    "bench_args": "-ngl 99",
+    "reps_pp": 16,
+    "reps_tg": 9,
+    "priority": 2,
+    "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q6_k.gguf' --sha256 9fb2be7c8bbc0ca358ae88cef6d9e6844b81929eaffa5016a543e6f56b22cb6d --pp 512:16 --tg 128:9 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+    "baseline": null,
+    "registration": "testbed/dataset/energy_predictions_20261216_jetson_barrel_vk_q6k.json",
+    "registration_sha256": "cfa4e0c9e334b486ba6902ebeaab86e8b9c7cc88aa461e78d436feb9e481bf54"
+   },
+   "cpu_q4km": {
+    "quant": "q4km",
+    "file": "tinyllama-1.1b-q4km.gguf",
+    "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+    "bench_args": "-ngl 0 -dev none",
+    "reps_pp": 3,
+    "reps_tg": 6,
+    "priority": 2,
+    "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q4km.gguf' --sha256 9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0 --pp 512:3 --tg 128:6 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 0 -dev none'",
+    "baseline": "testbed/dataset/energy_results_20261005_jetson_cpu_q4km_redo.json",
+    "registration": "testbed/dataset/energy_predictions_20261216_jetson_barrel_cpu_q4km.json",
+    "registration_sha256": "a211e376e23243ad57f45bf3310b3bacb24bcb906bd48df3f1c3dea004544e2b"
+   }
+  },
+  "order": [
+   "vk_q4km (P1)",
+   "vk_q4_0",
+   "vk_q8_0",
+   "vk_q3km",
+   "vk_q6k",
+   "cpu_q4km (P2)"
+  ],
+  "locked_idle_w_10_05": 3.1383277591973244
+ },
+ "hypotheses": {
+  "JB-TPUT": {
+   "tol_pct": 3.0,
+   "claim": "every timing row (pp512 / tg128, each case) is within 3 % of the characterisation baseline: clocks are locked, so a supply that holds the rail changes nothing"
+  },
+  "JB-ETPS": {
+   "tol_pct": 3.0,
+   "claim": "each energy run's per-phase tokens/s is within 3 % of its 10-05 run"
+  },
+  "JB-IDLE": {
+   "tol_pct": 15.0,
+   "claim": "the locked idle floor at the wall (idle-before, apower) is within 15 % of its 10-05 run's: the adapters' no-load losses differ, so this is the widest band"
+  },
+  "JB-E": {
+   "tol_pct": 10.0,
+   "claim": "per phase, wall mean power and net J/token (trapezoid) within 10 % of the 10-05 run; the direction is reported (a lower figure = the barrel adapter converts better)"
+  },
+  "JB-RAIL": {
+   "min_mv": 4900,
+   "claim": "POM_5V_IN never below 4,900 mV during any run (guard log), and no TRIP"
+  },
+  "JB-DCAC": {
+   "band": [
+    0.6,
+    0.95
+   ],
+   "claim": "reported, not tested against a baseline (10-05 kept no guard log in its run dirs): DC/AC = mean POM_5V_IN / mean wall apower per invocation; the band is a sanity band"
+  },
+  "verdicts": "HOLDS / FAILS / INCOMPLETE: FAILS if any valid compared figure is outside its tolerance; else INCOMPLETE if a registered figure is missing, skipped, exit-N or n<5 (timing) / n<3 (energy); else HOLDS. A warm start (cold gate NOT REACHED) is reported, not voiding"
+ },
+ "wall_efficiency_definitions": {
+  "tokens_per_j_gross": "1 / j_per_token_gross_trap (wall, idle included)",
+  "tokens_per_j_net": "1 / j_per_token_net_trap (wall, idle-before subtracted)",
+  "dc_ac": "mean P(POM_5V_IN, guard log, mW) / mean apower (strip), same window, clock offset corrected"
+ },
+ "merge_rule": {
+  "always": "the session's timing dirs are appended to the dataset's Rebuild line after scoring; rows before the swap are micro-USB, from 2026-12-16 barrel",
+  "if_JB-TPUT_and_JB-ETPS_hold": "the micro-USB throughput rows stand for the Jetson as powered either way",
+  "if_JB-E_fails": "Jetson energy figures name the supply; the 10-05 J/token is reported as micro-USB's and the barrel's beside it, the difference as the adapter's, not the board's",
+  "never": "cloud figures and these wall-metered figures never mix (CLAUDE.md)"
+ },
+ "inputs_sha256": {
+  "testbed/scripts/jetson_bench_tinyllama.sh": "ca5afafaad32867264f8a00ceab992af2c243337d0bff5b9d992f17962326a17",
+  "testbed/scripts/summarise_jetson_bench.py": "44456e39c23b51c9cb73b60234978718775e139062e2b6612cedf8abda9f63d6",
+  "testbed/scripts/energy_phase_run.py": "f0cc72e52bec5408205c63a4db5049f7c0c59be51ed18393a5116dfcea668734",
+  "testbed/scripts/score_energy_phase_run.py": "5172f01ec55c6387c59297dd447e453e47a9a40dff87eb23bf52d64f146285fd",
+  "testbed/scripts/shelly_strip.py": "b7aaa7ceb2f1e94aa3f1f46100c06ca9d6c0c3fa8764a6372239747ffc0fe5a8",
+  "testbed/scripts/jetson_power_guard.sh": "6dafb56fef33f2bc0e070b2552dcb871053d3c0681358bd27436552f905d90de",
+  "testbed/energy/strip.json": "5fd4deb6a49db3954735d59aea99d10b09d38d0de969d61f198688607d196c3f",
+  "testbed/models.md": "2a694380efb3957173083e3254f21ffd1b035e4506744ab734e3b86b0aada8d9",
+  "testbed/dataset/characterisation.csv": "183b4002fb6801f2559872cba7fbc9c7f11df9d858286dc60bf0971ddde1ad2c",
+  "ThinkPad/config/cluster.json": "1f0a3529dd384647ab71a0a08e2c142226ccf2b80aa5160ffc91e5e2e9485943",
+  "testbed/scripts/register_jetson_barrel_20261216.py": "45ae2a86d8475add2a8425bea44e816ec82c1cfbce9dc1fdb98632d31993be94",
+  "testbed/scripts/jetson_barrel_20261216.sh": "f7857898f1e91aed6c3d01faf2da0cf6ad1878798be8ee962610573f14ab6893",
+  "testbed/scripts/score_jetson_barrel_20261216.py": "3b4666f5009149f93a1923d9ccc4018a197594b91a662a942f5f3652a233916f"
+ }
+}

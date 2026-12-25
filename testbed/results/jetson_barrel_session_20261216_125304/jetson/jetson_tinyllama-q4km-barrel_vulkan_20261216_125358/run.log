@@ -1,0 +1,48 @@
+########## 2026-12-16T12:53:58+07:00 Jetson Nano standalone, tinyllama-1.1b-q4km.gguf, pp512/tg128, -r 5, cases: vulkan cpu
+mode   : vulkan   binaries: /home/jetson/llama.cpp/build/bin
+commit : b23701f77d47dad9de834d59ebfcbe25c9e8b46f   patched files: 0
+model  : 9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0  /home/jetson/models/tinyllama-1.1b-q4km.gguf
+build  : { "node_id": "jetson-nano-01", "built_at_utc": "20260925T045603Z", "llama_cpp_ref": "b11046-1-gb23701f", "llama_cpp_commit": "b23701f77d47dad9de834d59ebfcbe25c9e8b46f", "backend": "vulkan", "cmake_options": "-S /home/jetson/llama.cpp -B /home/jetson/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-11 -DCMAKE_CXX_COMPILER=g++-11 -DLLAMA_CURL=OFF -DGGML_RPC=ON -DGGML_NATIVE=ON -DGGML_VULKAN=ON -DVulkan_INCLUDE_DIR=/home/jetson/opt/src/Vulkan-Headers/include -DVulkan_LIBRARY=/usr/lib/aarch64-linux-gnu/libvulkan.so.1 -DVulkan_GLSLC_EXECUTABLE=/home/jetson/opt/shaderc/bin/glslc -DCMAKE_PREFIX_PATH=/home/jetson/opt/spirv-headers -DCMAKE_CXX_FLAGS=-isystem /home/jetson/opt/spirv-headers/include", "cuda_version": "n/a -- Vulkan build (Path 1)", "cuda_arch": "n/a", "host_cxx": "g++-11 (Ubuntu 11.4.0-2ubuntu1~18.04) 11.4.0", "glslc": "shaderc v2026.4 v2026.4", "vulkan_headers": "v1.4.363", "spirv_headers": "04fd3caa1e82 (shaderc v2026.4 pin)", "vulkan_loader": "/usr/lib/aarch64-linux-gnu/tegra/libvulkan.so.1.2.141", "l4t": "32.7.6", "kernel": "4.9.337-tegra", "cmake": "cmake version 3.31.12"}
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA Tegra X1 (nvgpu) (NVIDIA) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: none
+Available devices:
+  Vulkan0: NVIDIA Tegra X1 (nvgpu) (4363 MiB, 1659 MiB free)
+[clocks locked] 2026-12-16T12:54:12+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=35C GPU-therm=34C 
+
+##### case vulkan: -ngl 99
+cold gate: waited 0s for CPU < 40 C, now 35 C
+[before vulkan] 2026-12-16T12:54:42+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=35C GPU-therm=34C 
+power_window_start vulkan 1797400497.990354319
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA Tegra X1 (nvgpu) (NVIDIA) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| llama 1B Q4_K - Medium         | 636.18 MiB |     1.10 B | Vulkan     |  99 |           pp512 |         72.63 ± 0.44 |
+{"build_commit": "b23701f", "build_number": 200, "cpu_info": "ARMv8 Processor rev 1 (v8l)", "gpu_info": "NVIDIA Tegra X1 (nvgpu)", "backends": "Vulkan", "model_filename": "/home/jetson/models/tinyllama-1.1b-q4km.gguf", "model_type": "llama 1B Q4_K - Medium", "model_size": 667078656, "model_n_params": 1100048384, "n_batch": 2048, "n_ubatch": 512, "n_threads": 4, "cpu_mask": "0x0", "cpu_strict": false, "poll": 50, "type_k": "f16", "type_v": "f16", "n_gpu_layers": 99, "n_cpu_moe": 0, "split_mode": "layer", "main_gpu": 0, "no_kv_offload": false, "flash_attn": -1, "devices": "auto", "tensor_split": "0.00", "tensor_buft_overrides": "none", "load_mode": "auto", "lazy_mode": "auto", "embeddings": false, "no_op_offload": 0, "no_host": false, "fit_target": 0, "fit_min_ctx": 0, "n_prompt": 512, "n_gen": 0, "n_depth": 0, "test_time": "2026-12-16T05:54:59Z", "avg_ns": 7049314956, "stddev_ns": 42740661, "avg_ts": 72.633310, "stddev_ts": 0.440947, "samples_ns": [ 7000294065, 7007665769, 7074228251, 7068288489, 7096098207 ],"samples_ts": [ 73.1398, 73.0628, 72.3754, 72.4362, 72.1523 ]}
+| llama 1B Q4_K - Medium         | 636.18 MiB |     1.10 B | Vulkan     |  99 |           tg128 |         11.35 ± 0.02 |
+{"build_commit": "b23701f", "build_number": 200, "cpu_info": "ARMv8 Processor rev 1 (v8l)", "gpu_info": "NVIDIA Tegra X1 (nvgpu)", "backends": "Vulkan", "model_filename": "/home/jetson/models/tinyllama-1.1b-q4km.gguf", "model_type": "llama 1B Q4_K - Medium", "model_size": 667078656, "model_n_params": 1100048384, "n_batch": 2048, "n_ubatch": 512, "n_threads": 4, "cpu_mask": "0x0", "cpu_strict": false, "poll": 50, "type_k": "f16", "type_v": "f16", "n_gpu_layers": 99, "n_cpu_moe": 0, "split_mode": "layer", "main_gpu": 0, "no_kv_offload": false, "flash_attn": -1, "devices": "auto", "tensor_split": "0.00", "tensor_buft_overrides": "none", "load_mode": "auto", "lazy_mode": "auto", "embeddings": false, "no_op_offload": 0, "no_host": false, "fit_target": 0, "fit_min_ctx": 0, "n_prompt": 0, "n_gen": 128, "n_depth": 0, "test_time": "2026-12-16T05:55:42Z", "avg_ns": 11281089664, "stddev_ns": 16084967, "avg_ts": 11.346440, "stddev_ts": 0.016167, "samples_ns": [ 11290919469, 11304290832, 11266018373, 11269707320, 11274512327 ],"samples_ts": [ 11.3365, 11.3231, 11.3616, 11.3579, 11.353 ]}
+
+build: b23701f (200)
+EXIT_vulkan=0
+power_window_end vulkan 1797400598.866165172
+[after vulkan] 2026-12-16T12:56:38+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=47C GPU-therm=47C 
+
+##### case cpu: -ngl 0 -dev none
+cold gate: waited 1200s for CPU < 40 C, now 41 C -- NOT REACHED, starting warm
+[before cpu] 2026-12-16T13:17:09+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=41C GPU-therm=40C 
+power_window_start cpu 1797401844.517077395
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA Tegra X1 (nvgpu) (NVIDIA) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------------ | --------------: | -------------------: |
+| llama 1B Q4_K - Medium         | 636.18 MiB |     1.10 B | Vulkan     |   0 | none         |           pp512 |          8.69 ± 0.00 |
+{"build_commit": "b23701f", "build_number": 200, "cpu_info": "ARMv8 Processor rev 1 (v8l)", "gpu_info": "NVIDIA Tegra X1 (nvgpu)", "backends": "Vulkan", "model_filename": "/home/jetson/models/tinyllama-1.1b-q4km.gguf", "model_type": "llama 1B Q4_K - Medium", "model_size": 667078656, "model_n_params": 1100048384, "n_batch": 2048, "n_ubatch": 512, "n_threads": 4, "cpu_mask": "0x0", "cpu_strict": false, "poll": 50, "type_k": "f16", "type_v": "f16", "n_gpu_layers": 0, "n_cpu_moe": 0, "split_mode": "layer", "main_gpu": 0, "no_kv_offload": false, "flash_attn": -1, "devices": "none", "tensor_split": "0.00", "tensor_buft_overrides": "none", "load_mode": "auto", "lazy_mode": "auto", "embeddings": false, "no_op_offload": 0, "no_host": false, "fit_target": 0, "fit_min_ctx": 0, "n_prompt": 512, "n_gen": 0, "n_depth": 0, "test_time": "2026-12-16T06:17:24Z", "avg_ns": 58941345525, "stddev_ns": 12290974, "avg_ts": 8.686602, "stddev_ts": 0.001811, "samples_ns": [ 58930964272, 58937679042, 58929446493, 58952799282, 58955838538 ],"samples_ts": [ 8.68813, 8.68714, 8.68836, 8.68491, 8.68447 ]}
+| llama 1B Q4_K - Medium         | 636.18 MiB |     1.10 B | Vulkan     |   0 | none         |           tg128 |          6.35 ± 0.05 |
+{"build_commit": "b23701f", "build_number": 200, "cpu_info": "ARMv8 Processor rev 1 (v8l)", "gpu_info": "NVIDIA Tegra X1 (nvgpu)", "backends": "Vulkan", "model_filename": "/home/jetson/models/tinyllama-1.1b-q4km.gguf", "model_type": "llama 1B Q4_K - Medium", "model_size": 667078656, "model_n_params": 1100048384, "n_batch": 2048, "n_ubatch": 512, "n_threads": 4, "cpu_mask": "0x0", "cpu_strict": false, "poll": 50, "type_k": "f16", "type_v": "f16", "n_gpu_layers": 0, "n_cpu_moe": 0, "split_mode": "layer", "main_gpu": 0, "no_kv_offload": false, "flash_attn": -1, "devices": "none", "tensor_split": "0.00", "tensor_buft_overrides": "none", "load_mode": "auto", "lazy_mode": "auto", "embeddings": false, "no_op_offload": 0, "no_host": false, "fit_target": 0, "fit_min_ctx": 0, "n_prompt": 0, "n_gen": 128, "n_depth": 0, "test_time": "2026-12-16T06:23:18Z", "avg_ns": 20171709920, "stddev_ns": 146652243, "avg_ts": 6.345788, "stddev_ts": 0.046069, "samples_ns": [ 20373168455, 20235508113, 20192362217, 20022704448, 20034806368 ],"samples_ts": [ 6.28277, 6.32551, 6.33903, 6.39274, 6.38888 ]}
+
+build: b23701f (200)
+EXIT_cpu=0
+power_window_end cpu 1797402299.751833000
+[after cpu] 2026-12-16T13:24:59+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=44C GPU-therm=44C 
+[clocks restored] 2026-12-16T13:25:03+07:00 pmode:0000 online=0-3 cpu0 min/max=102000/1479000 gpu min/max=76800000/921600000 swap_used_kB=0 alarms=0 CPU-therm=42C GPU-therm=42C 
+########## done 2026-12-16T13:25:03+07:00

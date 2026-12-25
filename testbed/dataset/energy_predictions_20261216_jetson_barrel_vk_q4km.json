@@ -1,0 +1,113 @@
+{
+ "registered": "2026-12-16T12:53:04+07:00",
+ "campaign": "2026-12-16: Jetson Nano on the 5 V / 4 A barrel supply (J25 + J48), energy per token, TinyLlama q4km vk_q4km, prefill-only and decode-only at the wall (priority 1 of the barrel study)",
+ "model": {
+  "file_on_board": "~/models/tinyllama-1.1b-q4km.gguf",
+  "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+  "pin": "testbed/models.md (TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF @ 52e7645b)",
+  "verified": "re-hashed on the Jetson by the runner's preflight and by energy_phase_run.py's"
+ },
+ "build": "llama.cpp b23701f7 (clean tree, the Vulkan build) on the Jetson, ~/llama.cpp/build/bin/llama-bench -ngl 99",
+ "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q4km.gguf' --sha256 9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0 --pp 512:18 --tg 128:11 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+ "conditions": "MAXN on the barrel supply (5V 4A DC barrel PSU on J25 (user-stated 2026-12-16; maker/model unverified)), J48 fitted (user), the power guard running and required; clocks locked for the whole session (--jetson-clocks), as on 10-05",
+ "plan": "settle 30 s; idle 300 s; pp1, tg1, pp2, tg2, pp3, tg3 (10 s gaps); idle 120 s",
+ "definitions": "as in energy_predictions_20261005b.json",
+ "predictions": {
+  "pp": {
+   "tps": [
+    68.9078,
+    76.1612
+   ],
+   "mean_w": [
+    8.0044,
+    9.7832
+   ],
+   "j_per_token_net": {
+    "trap": [
+     0.0714,
+     0.0873
+    ],
+    "counter": [
+     0.0748,
+     0.0915
+    ]
+   }
+  },
+  "tg": {
+   "tps": [
+    10.8027,
+    11.9398
+   ],
+   "mean_w": [
+    10.0562,
+    12.2909
+   ],
+   "j_per_token_net": {
+    "trap": [
+     0.6359,
+     0.7772
+    ],
+    "counter": [
+     0.6626,
+     0.8099
+    ]
+   }
+  },
+  "spread_pct_max": 5.0,
+  "gap_pct": [
+   -7.0,
+   -2.0
+  ],
+  "guard": "no trip during the run"
+ },
+ "basis": "the 10-05 micro-USB run testbed/results/energy_phase_jetson_vk_q4km_20261005_193558, same command but --outlet 1: tokens/s +/- 5 %, wall power and net J/token +/- 10 % (JB-E in jetson_barrel_predictions_20261216.json is the comparison)",
+ "baseline": {
+  "file": "testbed/dataset/energy_results_20261005_jetson_vk_q4km.json",
+  "sha256": "102bfb16db360832ae7499c3d1a3543805cca715afb7cacc84f17a40d20dc8c1",
+  "run": "testbed/results/energy_phase_jetson_vk_q4km_20261005_193558",
+  "outlet": 2,
+  "idle_before_w": 3.1383277591973244,
+  "idle_after_w": 3.417391304347826,
+  "phases": {
+   "pp": {
+    "tps": 72.53450933333333,
+    "mean_w": 8.893831082803821,
+    "j_per_token_net_trap": 0.07936414237930266,
+    "j_per_token_net_counter": 0.08315939066435776,
+    "j_per_token_gross_trap": 0.12262759133052359,
+    "j_per_token_gross_counter": 0.12799479166666675
+   },
+   "tg": {
+    "tps": 11.371251333333333,
+    "mean_w": 11.173527822798489,
+    "j_per_token_net_trap": 0.706560820533115,
+    "j_per_token_net_counter": 0.7362602452921028,
+    "j_per_token_gross_trap": 0.9825192241780029,
+    "j_per_token_gross_counter": 1.0222454357313968
+   }
+  },
+  "guard": {
+   "trips_before": 0,
+   "trips_after": 0,
+   "state_after": [
+    "guard=up",
+    "pmode:0000 fmode:fanNull"
+   ]
+  },
+  "checks_failed_at_baseline": [
+   "pp net J/token (counter) spread across invocations <= 5 %",
+   "pp net J/token (trap) spread across invocations <= 5 %",
+   "tg mean apower W in [4.0, 9.0]",
+   "tg net J/token (counter) mean in [0.0798, 0.5543]",
+   "tg net J/token (trap) mean in [0.0775, 0.5132]"
+  ]
+ },
+ "scoring": "testbed/scripts/score_energy_phase_run.py (with the guard-trip check); PASS / FAIL / N/A, as found",
+ "inputs_sha256": {
+  "testbed/scripts/energy_phase_run.py": "f0cc72e52bec5408205c63a4db5049f7c0c59be51ed18393a5116dfcea668734",
+  "testbed/scripts/score_energy_phase_run.py": "5172f01ec55c6387c59297dd447e453e47a9a40dff87eb23bf52d64f146285fd",
+  "testbed/scripts/shelly_strip.py": "b7aaa7ceb2f1e94aa3f1f46100c06ca9d6c0c3fa8764a6372239747ffc0fe5a8",
+  "testbed/energy/strip.json": "5fd4deb6a49db3954735d59aea99d10b09d38d0de969d61f198688607d196c3f",
+  "testbed/scripts/jetson_power_guard.sh": "6dafb56fef33f2bc0e070b2552dcb871053d3c0681358bd27436552f905d90de"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "registered": "2026-12-16T12:53:04+07:00",
+ "campaign": "2026-12-16: Jetson Nano on the 5 V / 4 A barrel supply (J25 + J48), energy per token, TinyLlama q6k vk_q6k, prefill-only and decode-only at the wall (priority 2 of the barrel study)",
+ "model": {
+  "file_on_board": "~/models/tinyllama-1.1b-q6_k.gguf",
+  "sha256": "9fb2be7c8bbc0ca358ae88cef6d9e6844b81929eaffa5016a543e6f56b22cb6d",
+  "pin": "testbed/models.md (TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF @ 52e7645b)",
+  "verified": "re-hashed on the Jetson by the runner's preflight and by energy_phase_run.py's"
+ },
+ "build": "llama.cpp b23701f7 (clean tree, the Vulkan build) on the Jetson, ~/llama.cpp/build/bin/llama-bench -ngl 99",
+ "command": "python3 testbed/scripts/energy_phase_run.py --node jetson --outlet 1 --outlet-name jetson --model '~/models/tinyllama-1.1b-q6_k.gguf' --sha256 9fb2be7c8bbc0ca358ae88cef6d9e6844b81929eaffa5016a543e6f56b22cb6d --pp 512:16 --tg 128:9 --cycles 3 --threads 4 --idle-before 300 --idle-after 120 --settle 30 --gap 10 --require-guard --jetson-clocks --bench-args '-ngl 99'",
+ "conditions": "MAXN on the barrel supply (5V 4A DC barrel PSU on J25 (user-stated 2026-12-16; maker/model unverified)), J48 fitted (user), the power guard running and required; clocks locked for the whole session (--jetson-clocks), as on 10-05",
+ "plan": "settle 30 s; idle 300 s; pp1, tg1, pp2, tg2, pp3, tg3 (10 s gaps); idle 120 s",
+ "definitions": "as in energy_predictions_20261005b.json",
+ "predictions": {
+  "pp": {
+   "tps": [
+    65.3582,
+    72.238
+   ],
+   "mean_w": [
+    6.0,
+    13.0
+   ],
+   "j_per_token_net": {
+    "trap": [
+     0.0416,
+     0.1433
+    ],
+    "counter": [
+     0.0428,
+     0.1548
+    ]
+   }
+  },
+  "tg": {
+   "tps": [
+    9.14,
+    10.1021
+   ],
+   "mean_w": [
+    5.0,
+    13.0
+   ],
+   "j_per_token_net": {
+    "trap": [
+     0.1935,
+     1.025
+    ],
+    "counter": [
+     0.1993,
+     1.107
+    ]
+   }
+  },
+  "spread_pct_max": 5.0,
+  "gap_pct": [
+   -7.0,
+   -2.0
+  ],
+  "guard": "no trip during the run"
+ },
+ "basis": "no 10-05 energy run at Q6_K: tokens/s = its vulkan characterisation row +/- 5 %; power a wide guess around the 10-05 Vulkan runs (8.9 / 11.2 W at Q4_K_M); net J/token trap = (power band - the 10-05 locked idle 3.138 W) / the t/s point, counter = trap x [1.03, 1.08]. Sanity bands, not a test",
+ "baseline": null,
+ "scoring": "testbed/scripts/score_energy_phase_run.py (with the guard-trip check); PASS / FAIL / N/A, as found",
+ "inputs_sha256": {
+  "testbed/scripts/energy_phase_run.py": "f0cc72e52bec5408205c63a4db5049f7c0c59be51ed18393a5116dfcea668734",
+  "testbed/scripts/score_energy_phase_run.py": "5172f01ec55c6387c59297dd447e453e47a9a40dff87eb23bf52d64f146285fd",
+  "testbed/scripts/shelly_strip.py": "b7aaa7ceb2f1e94aa3f1f46100c06ca9d6c0c3fa8764a6372239747ffc0fe5a8",
+  "testbed/energy/strip.json": "5fd4deb6a49db3954735d59aea99d10b09d38d0de969d61f198688607d196c3f",
+  "testbed/scripts/jetson_power_guard.sh": "6dafb56fef33f2bc0e070b2552dcb871053d3c0681358bd27436552f905d90de"
+ }
+}

@@ -1,0 +1,47 @@
+results : testbed/results/jetson_barrel_session_20261216_125304/jetson/jetson_tinyllama-q8_0-barrel_vulkan_20261216_141235
+  mode   : vulkan   binaries: /home/jetson/llama.cpp/build/bin
+  commit : b23701f77d47dad9de834d59ebfcbe25c9e8b46f   patched files: 0
+  model  : a4c9bb1dbaa372f6381a035fa5c02ef087aaa1ff1f843a56a22328114f03fc59  /home/jetson/models/tinyllama-1.1b-
+  pins   : MODEL NOT VERIFIED (sha256 a4c9bb1dbaa372f6... is not testbed/models.md's TinyLlama 9fecc3b3cd76bba8...)  <- on every case
+  backends registered at run time (llama-bench 'backends'; NOT what a case ran on -- see 'ran on'): Vulkan
+  board time zone: UTC+0700 (from run.log ISO stamps)
+  guard log: testbed/results/jetson_barrel_session_20261216_125304/jetson/jetson_tinyllama-q8_0-barrel_vulkan_20261216_141235/power-guard.slice.log
+  power mode at '[clocks locked]': pmode:0000 online=0-3 (MAXN)
+  clocks at '[clocks locked]': cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 (locked: min == max)
+
+case    test      mean t/s            min-max  rep range  n  ran on
+vulkan  pp512       79.177  [ 79.103- 79.238]      0.17%  5  GPU (Vulkan)  [dev=auto ngl=99 t=4 rev b23701f start pmode:0000 online=0-3 gpu_info="NVIDIA Tegra X1 (nvgpu)"]  <- MODEL NOT VERIFIED (sha256 a4c9bb1dbaa372f6... is not testbed/models.md's TinyLlama 9fecc3b3cd76bba8...); HIGH SAMPLE RATE (4.85 Hz in the power file, over 1.2 x the idle reference 1.93 Hz): a second writer or samples from outside the window -- or an idle capture cut short?; NO dated guard sample in the window: input min, guard peak and trip count n/a; STARTED WARM (CPU 42C; protocol wants < 40C)
+vulkan  tg128        6.787  [  6.785-  6.789]      0.06%  5  GPU (Vulkan)  [dev=auto ngl=99 t=4 rev b23701f start pmode:0000 online=0-3 gpu_info="NVIDIA Tegra X1 (nvgpu)"]  <- MODEL NOT VERIFIED (sha256 a4c9bb1dbaa372f6... is not testbed/models.md's TinyLlama 9fecc3b3cd76bba8...); HIGH SAMPLE RATE (4.85 Hz in the power file, over 1.2 x the idle reference 1.93 Hz): a second writer or samples from outside the window -- or an idle capture cut short?; NO dated guard sample in the window: input min, guard peak and trip count n/a; STARTED WARM (CPU 42C; protocol wants < 40C)
+  rep range = (max-min)/mean over the n repetitions of ONE llama-bench invocation: a within-run
+    repetition range, NOT the across-run spread the house rule asks for (the same config minutes
+    apart drifts ~2%: testbed/benchmarks.md, "A caution about error bars")
+  gpu_info = GPUs llama-bench enumerated at run time (listed even for -dev none); a GPU label needs it
+
+locked-clock idle floor: first 3 s dropped = 6 samples at the requested 500 ms (IDLE_DROP_S / IDLE_INTERVAL_MS)
+  run mean / peak = the whole llama-bench invocation (start-up, model load, a full-length pp warm-up,
+    every pp and tg repetition): NOT a pp or a tg figure, and NOT comparable across cases whose pp/tg
+    time shares differ -- each case's 'mix' line gives its shares, from the records' samples_ns
+  sample counts: tegrastats writes at most one per requested interval (run 200 ms, idle 500 ms: RUN_INTERVAL_MS / IDLE_INTERVAL_MS), so a file holding more is n/a;
+    a run file's rate against its case's idle capture (timed 15 s: what this board's tegrastats delivers): under 0.85 x is LOW, over 1.2 x HIGH
+    -- small errors pass: a file missing under ~18% of its samples, or holding up to ~15% extra (e.g. a `tegrastats --stop` that
+    failed on the run's last case, its dir collected soon after the run; n/a only past ~1.6 windows) -- the 1.2 margin and these
+    limits rest on one run's two cases (its run files at 1.04 / 1.05 x the idle rate)
+case vulkan: MODEL NOT VERIFIED -- the pinned model on the pinned tree is not established (llama-bench exit 0)  <- MODEL NOT VERIFIED (sha256 a4c9bb1dbaa372f6... is not testbed/models.md's TinyLlama 9fecc3b3cd76bba8...); HIGH SAMPLE RATE (4.85 Hz in the power file, over 1.2 x the idle reference 1.93 Hz): a second writer or samples from outside the window -- or an idle capture cut short?; NO dated guard sample in the window: input min, guard peak and trip count n/a; STARTED WARM (CPU 42C; protocol wants < 40C)
+  start    CPU 42C GPU 42C pmode:0000 online=0-3 clocks locked at 2026-12-16T14:33:24+07:00  <- STARTED WARM: CPU not below 40 C (protocol)
+  end      CPU 54C GPU 54C pmode:0000 online=0-3 clocks locked at 2026-12-16T14:35:55+07:00; power state unchanged from start
+  window   2026-12-16T14:33:39+07:00 -> 2026-12-16T14:35:55+07:00 (135.8 s)
+  power    MODEL NOT VERIFIED (sha256 a4c9bb1dbaa372f6... is not testbed/models.md's TinyLlama 9fecc3b3cd76bba8...); HIGH SAMPLE RATE (4.85 Hz in the power file, over 1.2 x the idle reference 1.93 Hz): a second writer or samples from outside the window -- or an idle capture cut short?; NO dated guard sample in the window: input min, guard peak and trip count n/a; STARTED WARM (CPU 42C; protocol wants < 40C) -- locked-clock idle floor  2131 mW (n=23 of 29) | run mean  7139 mW, peak  8253 mW (n=659, achieved 4.85 Hz; idle reference 1.93 Hz)
+  mix      of the 135.8 s window: pp512 reps 24% (5 x 6.47 s), tg128 reps 69% (5 x 18.86 s), warm-ups ~5% (est.: one pp512 run + one token), the rest ~2% (start-up, model load, contexts, exit)
+  guard    MODEL NOT VERIFIED (sha256 a4c9bb1dbaa372f6... is not testbed/models.md's TinyLlama 9fecc3b3cd76bba8...); HIGH SAMPLE RATE (4.85 Hz in the power file, over 1.2 x the idle reference 1.93 Hz): a second writer or samples from outside the window -- or an idle capture cut short?; NO dated guard sample in the window: input min, guard peak and trip count n/a; STARTED WARM (CPU 42C; protocol wants < 40C) -- log supplied but no dated line in it (no 'guard start' line?)
+
+power guard log: testbed/results/jetson_barrel_session_20261216_125304/jetson/jetson_tinyllama-q8_0-barrel_vulkan_20261216_141235/power-guard.slice.log
+  sample lines carry the time of day only; any clock step in the guard session covering a case withholds that case's guard figures; a whole-day step of at most GUARD_STALL_S, or a clock that was already wrong when the guard started, cannot be detected -- the procedure syncs the clock before the guard starts.
+  'guard start' lines: 0
+  5920 sample line(s) before any 'guard start' line: not used for any case
+  trips in whole log: 0
+
+state log:
+  [clocks locked] 2026-12-16T14:12:53+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=48C GPU-therm=48C 
+  [before vulkan] 2026-12-16T14:33:24+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=42C GPU-therm=42C 
+  [after vulkan] 2026-12-16T14:35:55+07:00 pmode:0000 online=0-3 cpu0 min/max=1479000/1479000 gpu min/max=921600000/921600000 swap_used_kB=0 alarms=0 CPU-therm=54C GPU-therm=54C 
+  [clocks restored] 2026-12-16T14:35:58+07:00 pmode:0000 online=0-3 cpu0 min/max=102000/1479000 gpu min/max=76800000/921600000 swap_used_kB=0 alarms=0 CPU-therm=52C GPU-therm=52C 

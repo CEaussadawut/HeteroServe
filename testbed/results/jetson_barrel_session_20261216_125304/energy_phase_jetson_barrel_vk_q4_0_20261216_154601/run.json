@@ -1,0 +1,131 @@
+{
+ "started": "2026-12-16T15:46:02+07:00",
+ "args": {
+  "node": "jetson",
+  "outlet": 1,
+  "outlet_name": "jetson",
+  "model": "~/models/tinyllama-1.1b-q4_0.gguf",
+  "sha256": "da3087fb14aede55fde6eb81a0e55e886810e43509ec82ecdc7aa5d62a03b556",
+  "llama_dir": "~/llama.cpp",
+  "bench": "./build/bin/llama-bench",
+  "threads": 4,
+  "pp": "512:19",
+  "tg": "128:8",
+  "cycles": 3,
+  "idle_before": 300.0,
+  "idle_after": 120.0,
+  "settle": 30.0,
+  "gap": 10.0,
+  "tail": 5.0,
+  "hz": 5.0,
+  "local": false,
+  "bench_args": "-ngl 99",
+  "require_guard": true,
+  "jetson_clocks": true,
+  "out": "testbed/results/jetson_barrel_session_20261216_125304/energy_phase_jetson_barrel_vk_q4_0_20261216_154601"
+ },
+ "out": "testbed/results/jetson_barrel_session_20261216_125304/energy_phase_jetson_barrel_vk_q4_0_20261216_154601",
+ "invocations": [
+  {
+   "label": "pp1",
+   "phase": "pp",
+   "n": 512,
+   "reps": 19,
+   "cmd": "cd ~/llama.cpp && exec stdbuf -oL -eL ./build/bin/llama-bench -m ~/models/tinyllama-1.1b-q4_0.gguf -t 4 -p 512 -n 0 -r 19 -ngl 99 --progress -oe jsonl 2>&1",
+   "exit": 0
+  },
+  {
+   "label": "tg1",
+   "phase": "tg",
+   "n": 128,
+   "reps": 8,
+   "cmd": "cd ~/llama.cpp && exec stdbuf -oL -eL ./build/bin/llama-bench -m ~/models/tinyllama-1.1b-q4_0.gguf -t 4 -p 0 -n 128 -r 8 -ngl 99 --progress -oe jsonl 2>&1",
+   "exit": 0
+  },
+  {
+   "label": "pp2",
+   "phase": "pp",
+   "n": 512,
+   "reps": 19,
+   "cmd": "cd ~/llama.cpp && exec stdbuf -oL -eL ./build/bin/llama-bench -m ~/models/tinyllama-1.1b-q4_0.gguf -t 4 -p 512 -n 0 -r 19 -ngl 99 --progress -oe jsonl 2>&1",
+   "exit": 0
+  },
+  {
+   "label": "tg2",
+   "phase": "tg",
+   "n": 128,
+   "reps": 8,
+   "cmd": "cd ~/llama.cpp && exec stdbuf -oL -eL ./build/bin/llama-bench -m ~/models/tinyllama-1.1b-q4_0.gguf -t 4 -p 0 -n 128 -r 8 -ngl 99 --progress -oe jsonl 2>&1",
+   "exit": 0
+  },
+  {
+   "label": "pp3",
+   "phase": "pp",
+   "n": 512,
+   "reps": 19,
+   "cmd": "cd ~/llama.cpp && exec stdbuf -oL -eL ./build/bin/llama-bench -m ~/models/tinyllama-1.1b-q4_0.gguf -t 4 -p 512 -n 0 -r 19 -ngl 99 --progress -oe jsonl 2>&1",
+   "exit": 0
+  },
+  {
+   "label": "tg3",
+   "phase": "tg",
+   "n": 128,
+   "reps": 8,
+   "cmd": "cd ~/llama.cpp && exec stdbuf -oL -eL ./build/bin/llama-bench -m ~/models/tinyllama-1.1b-q4_0.gguf -t 4 -p 0 -n 128 -r 8 -ngl 99 --progress -oe jsonl 2>&1",
+   "exit": 0
+  }
+ ],
+ "preflight": {
+  "at": "2026-12-16T15:46:02+07:00",
+  "strip_outlet_name": "jetson",
+  "strip_json_map": "jetson",
+  "node_state": [
+   "jetson-desktop",
+   "0.06 0.16 0.15 1/253 13488",
+   "Mem:           3963         721         765          29        2476        3549",
+   "no llama process"
+  ],
+  "guard": [
+   "guard=up",
+   "pmode:0000 fmode:fanNull",
+   "15:46:03 V=5184 I=488 P=2612 alarms=0 minV=4928 maxP=9816 pmode:0000"
+  ],
+  "guard_trips": 0,
+  "llama_cpp": [
+   "b23701f77d47dad9de834d59ebfcbe25c9e8b46f",
+   "0",
+   "ggml_vulkan: Found 1 Vulkan devices:",
+   "ggml_vulkan: 0 = NVIDIA Tegra X1 (nvgpu) (NVIDIA) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: none"
+  ],
+  "model_sha256": "da3087fb14aede55fde6eb81a0e55e886810e43509ec82ecdc7aa5d62a03b556",
+  "model_sha256_ok": true
+ },
+ "jetson_clocks": {
+  "store": "~/heteroserve/logs/jetson_clocks.stored.20261216_154612",
+  "out": [
+   "LOCKED",
+   "** WARNING: connection is not using a post-quantum key exchange algorithm.",
+   "** This session may be vulnerable to \"store now, decrypt later\" attacks.",
+   "** The server may need to be upgraded. See https://openssh.com/pq.html"
+  ],
+  "restore": [
+   "RESTORED",
+   "** WARNING: connection is not using a post-quantum key exchange algorithm.",
+   "** This session may be vulnerable to \"store now, decrypt later\" attacks.",
+   "** The server may need to be upgraded. See https://openssh.com/pq.html"
+  ]
+ },
+ "postflight_node_state": [
+  "jetson-desktop",
+  "0.04 0.17 0.17 1/249 30921",
+  "[    1.930901] tegra_throttle_probe: probe successful. #cdevs=4",
+  "[    4.710685] cpu-throttle-alert cooling device registered.",
+  "[    4.711787] gpu-throttle-alert cooling device registered."
+ ],
+ "postflight_guard": [
+  "guard=up",
+  "pmode:0000 fmode:fanNull",
+  "0"
+ ],
+ "finished": "2026-12-16T16:07:38+07:00"
+}
